@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Quantum3SAT.Results.critical_parameters",
+    "Quantum3SAT.Results.threshold",
+    "Quantum3SAT.Results.gaussian_window",
+    "Quantum3SAT.Results.uniform_window",
+    "Quantum3SAT.Results.first_failure",
+    "Quantum3SAT.Results.matching_comparison",
+    "Quantum3SAT.Results.simultaneous_spanning",
+    "Quantum3SAT.Results.all_prefixes",
+    "Quantum3SAT.Results.random_directions",
+    "Quantum3SAT.Results.leading_exception",
+    "Quantum3SAT.Results.transverse_exception",
+    "Quantum3SAT.Results.core_surplus",
+    "Quantum3SAT.Results.binary_coupling",
+    "Quantum3SAT.Results.binary_window",
+    "Quantum3SAT.Results.arbitrary_dimensions",
+    "Quantum3SAT.Results.dimension_formula",
+    "Quantum3SAT.Results.mixed_supports",
+    "Quantum3SAT.Results.pair_dimensions",
+    "Quantum3SAT.Results.pair_threshold",
+    "Quantum3SAT.Results.adaptive_window"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

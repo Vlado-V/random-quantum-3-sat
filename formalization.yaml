@@ -1,0 +1,232 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Exact Threshold and Gaussian Window for Random Quantum 3-SAT"
+  description: >-
+    Random rank-one quantum 3-SAT on qubits has satisfiability threshold
+    α₃ = 0.917935276658… clauses per site. The first unsatisfiable prefix
+    has Gaussian fluctuations on the scale σ√n, with σ = 0.321005677161….
+    The result holds for general and product constraints and for uniform
+    triples sampled with or without replacement. With probability 1 − O(1/n),
+    product solutions span the whole kernel of every indexed subfamily of
+    the first ⌊5n/4⌋ clauses. On this event an alternating sum gives every
+    such dimension and failure of a matching determines the transition.
+    We prove the leading exception to simultaneous spanning, the obstruction
+    criterion in arbitrary local dimensions, and a uniform comparison with
+    full binary row rank and consistency of random 3-XORSAT.
+  authors: ["Vlado Vojdanovski"]
+  responsible_maintainers: ["Vlado Vojdanovski"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["quant-ph", "math.PR", "math.CO"]
+  msc2020: ["81P45", "05C80", "68R07", "82B26"]
+
+sources:
+  - title: "The Exact Threshold and Gaussian Window for Random Quantum 3-SAT"
+    type: "paper"
+    authors: ["Vlado Vojdanovski"]
+    relationship: "formalizes"
+    location: "paper/random-quantum-3-sat.pdf, Theorems 1, 2 and 4, Proposition 7, Section 7.2, Corollary 12, Proposition 13 and Appendices A–D"
+    note: >-
+      The companion manuscript combines the exact transition and the critical
+      window. It gives the formulas for the density and standard deviation in
+      (1), the two limit laws in (2), and the simultaneous rank formula in (3).
+      The Lean development proves the probabilistic inputs within this project.
+  - title: "Product, generic, and random generic quantum satisfiability"
+    id: "https://doi.org/10.1103/PhysRevA.81.062345"
+    authors: ["C. R. Laumann", "A. M. Läuchli", "R. Moessner", "A. Scardicchio", "S. L. Sondhi"]
+    type: "paper"
+    relationship: "background"
+    note: "Matching and perturbation for product solutions, including the question of spanning."
+  - title: "The PRODSAT phase of random quantum satisfiability"
+    id: "https://arxiv.org/abs/2404.18447v2"
+    authors: ["Joon Lee", "Nicolas Macris", "Jean Bernoulli Ravelomanana", "Perrine Vantalon"]
+    type: "paper"
+    relationship: "background"
+    note: "Product satisfiability and the question of the full quantum transition."
+  - title: "An unholy trinity: TFNP, polynomial systems, and the quantum satisfiability problem"
+    id: "https://arxiv.org/abs/2412.19623v2"
+    authors: ["Marco Aldi", "Sevag Gharibian", "Dorian Rudolph"]
+    type: "paper"
+    relationship: "background"
+    note: "Theorem 1 gives the capacitated matching criterion for product solutions in arbitrary local dimensions."
+  - title: "Sharp load thresholds for cuckoo hashing"
+    id: "https://arxiv.org/abs/0910.5147"
+    authors: ["Nikolaos Fountoulakis", "Konstantinos Panagiotou"]
+    type: "paper"
+    relationship: "background"
+    note: "The classical matching threshold. The current project proves the matching laws independently."
+  - title: "Maximum matchings in random bipartite graphs and the space utilization of Cuckoo Hash tables"
+    id: "https://doi.org/10.1002/rsa.20427"
+    authors: ["Alan Frieze", "Páll Melsted"]
+    type: "paper"
+    relationship: "background"
+    note: "Core matchings, counting Hall obstructions and comparing the endpoint models."
+  - title: "Finite size scaling of random XORSAT"
+    id: "https://arxiv.org/abs/1610.07431v3"
+    authors: ["Subhajit Goswami"]
+    type: "paper"
+    relationship: "background"
+    note: "Earlier Gaussian window for XORSAT with independently sampled endpoints, allowing repeated variables."
+  - title: "The satisfiability threshold for k-XORSAT"
+    id: "https://arxiv.org/abs/1212.1905v2"
+    authors: ["Boris Pittel", "Gregory B. Sorkin"]
+    type: "paper"
+    relationship: "background"
+    note: "The proof uses the independent bound in Appendix C for the range needed here."
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    relationship: "builds-on"
+    note: >-
+      Mathlib supplies the foundations for finite counts, probability,
+      analysis, polynomial algebra and linear algebra. This project depends
+      on no other quantum satisfiability development.
+
+status:
+  scope: >-
+    The results concern the dimension and nonvanishing of the entire common
+    kernel. Both the generic dimensions and their almost sure realization
+    under independent sphere laws are included. The two support conventions
+    keep sites distinct within each triple. The auxiliary core theorem permits
+    repeated endpoints. No spectral gap bound is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Quantum3SAT.Results.critical_parameters"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.threshold"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.gaussian_window"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.uniform_window"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.first_failure"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.matching_comparison"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.simultaneous_spanning"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.all_prefixes"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.random_directions"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.leading_exception"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.transverse_exception"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.core_surplus"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.binary_coupling"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.binary_window"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.arbitrary_dimensions"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.dimension_formula"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.mixed_supports"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.pair_dimensions"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.pair_threshold"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Quantum3SAT.Results.adaptive_window"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: >-
+    The finite-dimensional proof in Appendix B establishes the general
+    obstruction and dimension statements without formalizing the alternative
+    sheaf-cohomology proof. The core proof freezes the peeling observable at
+    the stop and compares it at a later deterministic horizon. Appendix C
+    proves the binary-rank estimate in the window needed here. The stronger
+    cited estimate for every diverging deficit is outside the formalization.
+    The exact finite first-failure law for generic rows uses the proved
+    deterministic upper bound of 6n clauses. Supporting modules include the
+    tree and tight-subsystem calculations. The selected declarations do not
+    enumerate every intermediate lemma of the paper.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents assisted with mathematical development, combined and
+        edited the manuscripts, developed alternative proofs, wrote and
+        debugged the Lean files, and checked statements and documentation.
+        Lean and Lake checked the proofs.
+  notes: >-
+    Vlado Vojdanovski directed the research, supplied the mathematical
+    manuscripts and determined the scope. The project used extensive AI assistance.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Separate agents checked the statements against the companion manuscript,
+    reviewed the algebraic and probabilistic arguments, and checked numerical
+    constants. This is a technical review by agents. It does not imply human
+    peer review.
